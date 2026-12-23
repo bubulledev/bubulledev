@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/entete.svg" width="100%" alt="Bubulle2206 : développeur Minecraft, mods Fabric en Java 21, interfaces dessinées en jeu, Rust, JNI et Godot">
+  <img src="assets/entete.svg?v=3" width="100%" alt="Bubulle2206 : développeur Minecraft, mods Fabric en Java 21, interfaces dessinées en jeu, Rust, JNI et Godot">
   <p>
     <a href="https://portfolio-bubulle2206-idkst6.freebuff.site/"><img src="https://img.shields.io/badge/Portfolio-bubulle2206-4f7dff?style=for-the-badge&labelColor=03040b" alt="Portfolio : bubulle2206"></a>
     <a href="https://discord.com/users/1498364381204054056"><img src="https://img.shields.io/badge/Discord-bubulle2206-9a6bff?style=for-the-badge&logo=discord&logoColor=white&labelColor=03040b" alt="Discord : bubulle2206"></a>
