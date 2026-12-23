@@ -21,13 +21,6 @@ CYAN = "#6fe0ff"
 SANS = "Sora, Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 MONO = "'JetBrains Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 
-PHRASES = [
-    "Développeur Minecraft",
-    "Mods Fabric en Java 21",
-    "Interfaces dessinées en jeu",
-    "Rust, JNI et Godot",
-]
-
 LOGOS = [
     ("openjdk", "#f89820"), ("rust", "#dea584"), ("godotengine", "#8fb6ff"), ("opengl", "#6fe0ff"),
     ("html5", "#e34c26"), ("css", "#9a6bff"), ("javascript", "#f1e05a"), ("git", "#f05032"),
@@ -56,20 +49,6 @@ def lisible(couleur):
     return "#" + "".join(f"{round(c + (255 - c) * 0.45):02x}" for c in canaux)
 
 
-def temps_de_frappe(longueur, debut, creneau, frappe, effacement, chasse):
-    moments = [(debut + i * frappe / longueur, i * chasse) for i in range(1, longueur + 1)]
-    fin = debut + creneau - 0.25
-    moments += [(fin - effacement + i * effacement / longueur, (longueur - i) * chasse) for i in range(1, longueur + 1)]
-    return moments
-
-
-def animation_discrete(attribut, moments, cycle, depart):
-    points = [(0.0, depart)] + [(t / cycle, v) for t, v in moments]
-    temps = ";".join(f"{t:.4f}" for t, _ in points)
-    valeurs = ";".join(nombre(v) for _, v in points)
-    return f'<animate attributeName="{attribut}" dur="{nombre(cycle)}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{temps}" values="{valeurs}"/>'
-
-
 def skin():
     fichier, type_image = None, ""
     for nom, type_candidat in (("skin.webp", "image/webp"), ("skin.png", "image/png")):
@@ -81,79 +60,45 @@ def skin():
         return ""
     donnees = base64.b64encode(fichier.read_bytes()).decode("ascii")
     return (
-        '<g clip-path="url(#carte)">'
-        '<ellipse cx="784" cy="192" rx="104" ry="136" fill="url(#halo)"/>'
-        '<ellipse cx="784" cy="294" rx="42" ry="7" fill="#000000" opacity="0.55" filter="url(#flou)"/>'
-        f'<image href="data:{type_image};base64,{donnees}" x="727" y="54" width="114" height="246" preserveAspectRatio="xMidYMax meet"/>'
-        '</g>'
+        '<ellipse cx="774" cy="188" rx="104" ry="136" fill="url(#halo)"/>'
+        '<ellipse cx="774" cy="292" rx="58" ry="6.5" fill="#000000" opacity="0.7" filter="url(#flou)"/>'
+        f'<image href="data:{type_image};base64,{donnees}" x="705" y="4" width="138" height="300" preserveAspectRatio="xMidYMax meet"/>'
     )
 
 
 def entete():
     largeur, hauteur = 900, 300
-    taille, chasse = 22, 13.2
-    x0, ligne = 64, 242
-    creneau, frappe, effacement = 4.2, 1.4, 0.5
-    cycle = creneau * len(PHRASES)
-    decoupes, textes, curseur = [], [], []
-    for numero, phrase in enumerate(PHRASES):
-        moments = temps_de_frappe(len(phrase), numero * creneau, creneau, frappe, effacement, chasse)
-        curseur += [(t, x0 + v) for t, v in moments]
-        decoupes.append(
-            f'<clipPath id="frappe{numero}"><rect x="{x0 + 26}" y="{ligne - taille}" height="{taille * 1.5}" width="0">'
-            + animation_discrete("width", moments, cycle, 0)
-            + "</rect></clipPath>"
-        )
-        textes.append(
-            f'<text x="{x0 + 26}" y="{ligne}" font-family="{MONO}" font-size="{taille}" fill="{TEXTE}" '
-            f'textLength="{nombre(len(phrase) * chasse)}" lengthAdjust="spacingAndGlyphs" clip-path="url(#frappe{numero})">{escape(phrase)}</text>'
-        )
-    curseur.sort()
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{largeur}" height="{hauteur}" viewBox="0 0 {largeur} {hauteur}" role="img" aria-label="Bubulle2206 : {escape(", ".join(PHRASES))}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{largeur}" height="{hauteur}" viewBox="0 0 {largeur} {hauteur}" role="img" aria-label="Bubulle2206 : développeur Minecraft, Fabric, Java 21, Rust et Godot">
 <title>Bubulle2206</title>
 <style>
 .monte {{ animation: monte 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-.apres {{ animation-delay: 0.25s; }}
-.curseur {{ animation: clignote 1.05s steps(1) infinite; }}
+.apres {{ animation-delay: 0.2s; }}
 @keyframes monte {{ from {{ opacity: 0; transform: translateY(14px); }} to {{ opacity: 1; transform: none; }} }}
-@keyframes clignote {{ 50% {{ opacity: 0; }} }}
-@media (prefers-reduced-motion: reduce) {{ .monte, .curseur {{ animation: none; }} }}
+@media (prefers-reduced-motion: reduce) {{ .monte {{ animation: none; }} }}
 </style>
 <defs>
-<linearGradient id="fond" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="{FOND}"/><stop offset="1" stop-color="{FOND2}"/></linearGradient>
-<radialGradient id="lueur1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{BLEU}" stop-opacity="0.55"/><stop offset="1" stop-color="{BLEU}" stop-opacity="0"/></radialGradient>
-<radialGradient id="lueur2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0.5"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></radialGradient>
-<radialGradient id="lueur3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{CYAN}" stop-opacity="0.28"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
-<linearGradient id="titre" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="{TEXTE}"/><stop offset="0.6" stop-color="{BLEU_CLAIR}"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
-<linearGradient id="verre" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{CYAN}" stop-opacity="0.22"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
+<radialGradient id="lb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{BLEU}" stop-opacity="0.32"/><stop offset="0.55" stop-color="{BLEU}" stop-opacity="0.09"/><stop offset="1" stop-color="{BLEU}" stop-opacity="0"/></radialGradient>
+<radialGradient id="lv" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0.28"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{CYAN}" stop-opacity="0.2"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
 <filter id="flou" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
-<pattern id="points" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#26325e"/></pattern>
-<linearGradient id="fondu" x1="0" x2="1" y1="0" y2="0"><stop offset="0.45" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
-<mask id="masque"><rect width="{largeur}" height="{hauteur}" fill="url(#fondu)"/></mask>
 <clipPath id="carte"><rect width="{largeur}" height="{hauteur}" rx="24"/></clipPath>
-{"".join(decoupes)}
 </defs>
 <g clip-path="url(#carte)">
-<rect width="{largeur}" height="{hauteur}" fill="url(#fond)"/>
-<rect width="{largeur}" height="{hauteur}" fill="url(#points)" mask="url(#masque)"/>
-<circle cx="120" cy="40" r="300" fill="url(#lueur1)"/>
-<circle cx="790" cy="270" r="280" fill="url(#lueur2)"/>
-<circle cx="690" cy="10" r="170" fill="url(#lueur3)"/>
-<rect width="{largeur}" height="{hauteur}" fill="url(#verre)"/>
+<rect width="{largeur}" height="{hauteur}" fill="{FOND2}"/>
+<circle cx="230" cy="195" r="350" fill="url(#lb)"/>
+<circle cx="640" cy="160" r="300" fill="url(#lv)"/>
+<rect x="648" y="0" width="252" height="{hauteur}" fill="#0a1024"/>
+<rect x="648" y="0" width="1" height="{hauteur}" fill="{BORD}"/>
+{skin()}
 </g>
 <rect x="0.5" y="0.5" width="{largeur - 1}" height="{hauteur - 1}" rx="23.5" fill="none" stroke="{BORD}"/>
-<rect x="1.5" y="1.5" width="{largeur - 3}" height="70" rx="22.5" fill="#ffffff" opacity="0.025"/>
-<circle cx="{largeur - 150}" cy="44" r="5" fill="{CYAN}"/>
-<text x="{largeur - 44}" y="49" text-anchor="end" font-family="{MONO}" font-size="14" fill="{GRIS}">github.com/bubulledev</text>
-{skin()}
 <g class="monte">
-<text x="60" y="176" font-family="{SANS}" font-size="86" font-weight="800" letter-spacing="-3" fill="url(#titre)" textLength="486" lengthAdjust="spacingAndGlyphs">Bubulle2206</text>
+<text x="48" y="44" font-family="{MONO}" font-size="12" letter-spacing="2" fill="{CYAN}">DEV MINECRAFT</text>
+<text x="44" y="146" font-family="{SANS}" font-size="104" font-weight="800" letter-spacing="-4" fill="{TEXTE}">Bubulle</text>
+<text x="44" y="243" font-family="{SANS}" font-size="104" font-weight="800" letter-spacing="-4" fill="{BLEU}">2206</text>
 </g>
 <g class="monte apres">
-<text x="{x0}" y="{ligne}" font-family="{MONO}" font-size="{taille}" font-weight="700" fill="{BLEU}">&gt;</text>
-{"".join(textes)}
-<rect class="curseur" x="{x0 + 26}" y="{ligne - 18}" width="11" height="23" rx="2" fill="{BLEU_CLAIR}">{animation_discrete("x", [(t, x + 26) for t, x in curseur], cycle, x0 + 26)}</rect>
+<text x="48" y="283" font-family="{MONO}" font-size="13" fill="#93a0c4">Fabric · Java 21 · Rust · Godot</text>
 </g>
 </svg>
 '''
