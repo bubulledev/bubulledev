@@ -31,7 +31,7 @@ Le code source est en Java sur GitHub.
 <details>
 <summary><b>RustLib</b> : une bibliothèque Rust pour écrire la logique des mods Minecraft Fabric</summary>
 <br>
-<a href="https://github.com/bubulledev/rust-libs"><img src="assets/projets/rustlib.webp" width="110" align="right" alt="Logo de RustLib"></a>
+<a href="https://github.com/bubulledev/rust-libs"><img src="assets/projets/rustlib.png" width="110" align="right" alt="Logo de RustLib"></a>
 
 Un pont JNI entre Java et Rust, des registres de blocs et d'items, des événements et des ticks à budget borné.
 La logique du mod s'écrit en Rust, et le mod reste en Java.
