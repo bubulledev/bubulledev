@@ -1,3 +1,4 @@
+import base64
 import json
 import re
 import sys
@@ -69,6 +70,25 @@ def animation_discrete(attribut, moments, cycle, depart):
     return f'<animate attributeName="{attribut}" dur="{nombre(cycle)}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{temps}" values="{valeurs}"/>'
 
 
+def skin():
+    fichier, type_image = None, ""
+    for nom, type_candidat in (("skin.webp", "image/webp"), ("skin.png", "image/png")):
+        candidat = SORTIE / nom
+        if candidat.exists():
+            fichier, type_image = candidat, type_candidat
+            break
+    if fichier is None:
+        return ""
+    donnees = base64.b64encode(fichier.read_bytes()).decode("ascii")
+    return (
+        '<g class="flotte">'
+        '<rect x="716" y="58" width="128" height="226" rx="24" fill="url(#verre2)" stroke="#243060"/>'
+        '<rect x="716.5" y="58.5" width="127" height="108" rx="23.5" fill="#ffffff" opacity="0.05"/>'
+        f'<image href="data:{type_image};base64,{donnees}" x="730" y="63" width="100" height="217" preserveAspectRatio="xMidYMid meet"/>'
+        '</g>'
+    )
+
+
 def entete():
     largeur, hauteur = 900, 300
     taille, chasse = 22, 13.2
@@ -95,9 +115,11 @@ def entete():
 .monte {{ animation: monte 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }}
 .apres {{ animation-delay: 0.25s; }}
 .curseur {{ animation: clignote 1.05s steps(1) infinite; }}
+.flotte {{ animation: flotte 6s ease-in-out infinite; }}
 @keyframes monte {{ from {{ opacity: 0; transform: translateY(14px); }} to {{ opacity: 1; transform: none; }} }}
 @keyframes clignote {{ 50% {{ opacity: 0; }} }}
-@media (prefers-reduced-motion: reduce) {{ .monte, .curseur {{ animation: none; }} }}
+@keyframes flotte {{ 50% {{ transform: translateY(-6px); }} }}
+@media (prefers-reduced-motion: reduce) {{ .monte, .curseur, .flotte {{ animation: none; }} }}
 </style>
 <defs>
 <linearGradient id="fond" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="{FOND}"/><stop offset="1" stop-color="{FOND2}"/></linearGradient>
@@ -106,6 +128,7 @@ def entete():
 <radialGradient id="lueur3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{CYAN}" stop-opacity="0.28"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
 <linearGradient id="titre" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="{TEXTE}"/><stop offset="0.6" stop-color="{BLEU_CLAIR}"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
 <linearGradient id="verre" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<linearGradient id="verre2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fb6ff" stop-opacity="0.28"/><stop offset="1" stop-color="#9a6bff" stop-opacity="0.12"/></linearGradient>
 <pattern id="points" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#26325e"/></pattern>
 <linearGradient id="fondu" x1="0" x2="1" y1="0" y2="0"><stop offset="0.45" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
 <mask id="masque"><rect width="{largeur}" height="{hauteur}" fill="url(#fondu)"/></mask>
@@ -124,6 +147,7 @@ def entete():
 <rect x="1.5" y="1.5" width="{largeur - 3}" height="70" rx="22.5" fill="#ffffff" opacity="0.025"/>
 <circle cx="{largeur - 150}" cy="44" r="5" fill="{CYAN}"/>
 <text x="{largeur - 44}" y="49" text-anchor="end" font-family="{MONO}" font-size="14" fill="{GRIS}">github.com/bubulledev</text>
+{skin()}
 <g class="monte">
 <text x="60" y="176" font-family="{SANS}" font-size="86" font-weight="800" letter-spacing="-3" fill="url(#titre)" textLength="486" lengthAdjust="spacingAndGlyphs">Bubulle2206</text>
 </g>

@@ -25,7 +25,9 @@ jobs:
 
       - name: Captures des projets
         if: ${{ inputs.images == '1' }}
-        run: python3 outils/images.py
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 outils/images.py
 
       - name: Langages et images
         run: |
