@@ -210,7 +210,9 @@ def principal():
     if sys.argv[1:] == ["langages"]:
         (SORTIE / "langages.svg").write_text(langages(), encoding="utf-8")
     elif sys.argv[1:] == ["tout"]:
-        (SORTIE / "entete.svg").write_text(entete(), encoding="utf-8")
+        banniere = entete()
+        (SORTIE / "entete.svg").write_text(banniere, encoding="utf-8")
+        (SORTIE / "entete-v3.svg").write_text(banniere, encoding="utf-8")
         (SORTIE / "langages.svg").write_text(langages(), encoding="utf-8")
         (SORTIE / "stack.svg").write_text(logos(), encoding="utf-8")
     else:
