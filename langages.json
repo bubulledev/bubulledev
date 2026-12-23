@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-23",
+  "projets": 1,
+  "langages": [
+    {
+      "nom": "Rust",
+      "part": 77.1,
+      "couleur": "#dea584"
+    },
+    {
+      "nom": "Java",
+      "part": 10.1,
+      "couleur": "#b07219"
+    },
+    {
+      "nom": "CSS",
+      "part": 4.4,
+      "couleur": "#663399"
+    },
+    {
+      "nom": "JavaScript",
+      "part": 4.4,
+      "couleur": "#f1e05a"
+    },
+    {
+      "nom": "Shell",
+      "part": 4.0,
+      "couleur": "#89e051"
+    }
+  ]
+}
