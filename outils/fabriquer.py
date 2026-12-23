@@ -81,10 +81,10 @@ def skin():
         return ""
     donnees = base64.b64encode(fichier.read_bytes()).decode("ascii")
     return (
-        '<g class="flotte">'
-        '<rect x="716" y="58" width="128" height="226" rx="24" fill="url(#verre2)" stroke="#243060"/>'
-        '<rect x="716.5" y="58.5" width="127" height="108" rx="23.5" fill="#ffffff" opacity="0.05"/>'
-        f'<image href="data:{type_image};base64,{donnees}" x="730" y="63" width="100" height="217" preserveAspectRatio="xMidYMid meet"/>'
+        '<g clip-path="url(#carte)">'
+        '<ellipse cx="784" cy="192" rx="104" ry="136" fill="url(#halo)"/>'
+        '<ellipse cx="784" cy="294" rx="42" ry="7" fill="#000000" opacity="0.55" filter="url(#flou)"/>'
+        f'<image href="data:{type_image};base64,{donnees}" x="727" y="54" width="114" height="246" preserveAspectRatio="xMidYMax meet"/>'
         '</g>'
     )
 
@@ -115,11 +115,9 @@ def entete():
 .monte {{ animation: monte 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }}
 .apres {{ animation-delay: 0.25s; }}
 .curseur {{ animation: clignote 1.05s steps(1) infinite; }}
-.flotte {{ animation: flotte 6s ease-in-out infinite; }}
 @keyframes monte {{ from {{ opacity: 0; transform: translateY(14px); }} to {{ opacity: 1; transform: none; }} }}
 @keyframes clignote {{ 50% {{ opacity: 0; }} }}
-@keyframes flotte {{ 50% {{ transform: translateY(-6px); }} }}
-@media (prefers-reduced-motion: reduce) {{ .monte, .curseur, .flotte {{ animation: none; }} }}
+@media (prefers-reduced-motion: reduce) {{ .monte, .curseur {{ animation: none; }} }}
 </style>
 <defs>
 <linearGradient id="fond" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="{FOND}"/><stop offset="1" stop-color="{FOND2}"/></linearGradient>
@@ -128,7 +126,8 @@ def entete():
 <radialGradient id="lueur3" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{CYAN}" stop-opacity="0.28"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
 <linearGradient id="titre" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="{TEXTE}"/><stop offset="0.6" stop-color="{BLEU_CLAIR}"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
 <linearGradient id="verre" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-<linearGradient id="verre2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fb6ff" stop-opacity="0.28"/><stop offset="1" stop-color="#9a6bff" stop-opacity="0.12"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{CYAN}" stop-opacity="0.22"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
+<filter id="flou" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
 <pattern id="points" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#26325e"/></pattern>
 <linearGradient id="fondu" x1="0" x2="1" y1="0" y2="0"><stop offset="0.45" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
 <mask id="masque"><rect width="{largeur}" height="{hauteur}" fill="url(#fondu)"/></mask>
