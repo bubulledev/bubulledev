@@ -60,23 +60,38 @@ def skin():
         return ""
     donnees = base64.b64encode(fichier.read_bytes()).decode("ascii")
     return (
-        '<ellipse cx="774" cy="188" rx="104" ry="136" fill="url(#halo)"/>'
+        '<ellipse class="pouls" cx="774" cy="188" rx="104" ry="136" fill="url(#halo)"/>'
+        '<g class="flotte">'
         '<ellipse cx="774" cy="292" rx="58" ry="6.5" fill="#000000" opacity="0.7" filter="url(#flou)"/>'
         f'<image href="data:{type_image};base64,{donnees}" x="705" y="4" width="138" height="300" preserveAspectRatio="xMidYMax meet"/>'
+        '</g>'
     )
 
 
 def entete():
     largeur, hauteur = 900, 300
+    passe = 7.8
+    frappe = ";".join(nombre(i * passe) for i in range(31))
+    curseur = ";".join(f"{nombre(i * passe)} 0" for i in range(31))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{largeur}" height="{hauteur}" viewBox="0 0 {largeur} {hauteur}" role="img" aria-label="Bubulle2206 : développeur Minecraft, Fabric, Java 21, Rust et Godot">
 <title>Bubulle2206</title>
 <style>
 .monte {{ animation: monte 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-.apres {{ animation-delay: 0.2s; }}
+.d1 {{ animation-delay: 0.08s; }}
+.d2 {{ animation-delay: 0.18s; }}
 @keyframes monte {{ from {{ opacity: 0; transform: translateY(14px); }} to {{ opacity: 1; transform: none; }} }}
-@media (prefers-reduced-motion: reduce) {{ .monte {{ animation: none; }} }}
+.pouls {{ animation: pouls 4.5s ease-in-out infinite; }}
+@keyframes pouls {{ 0%, 100% {{ opacity: 0.55; }} 50% {{ opacity: 1; }} }}
+.flotte {{ animation: flotte 5s ease-in-out infinite; }}
+@keyframes flotte {{ 0%, 100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-4px); }} }}
+.reflet {{ animation: reflet 6.5s ease-in-out 1.4s infinite both; }}
+@keyframes reflet {{ 0% {{ transform: translateX(-260px); }} 55%, 100% {{ transform: translateX(1150px); }} }}
+.lueur {{ animation: pouls 6s ease-in-out infinite; }}
+@media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
 </style>
 <defs>
+<linearGradient id="reflet" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#cfe0ff" stop-opacity="0.09"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<clipPath id="machine"><rect x="48" y="262" width="0" height="30"><animate attributeName="width" values="{frappe}" begin="0.7s" dur="1.5s" calcMode="discrete" fill="freeze"/></rect></clipPath>
 <radialGradient id="lb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{BLEU}" stop-opacity="0.32"/><stop offset="0.55" stop-color="{BLEU}" stop-opacity="0.09"/><stop offset="1" stop-color="{BLEU}" stop-opacity="0"/></radialGradient>
 <radialGradient id="lv" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0.28"/><stop offset="1" stop-color="{VIOLET}" stop-opacity="0"/></radialGradient>
 <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="{CYAN}" stop-opacity="0.2"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
@@ -85,21 +100,27 @@ def entete():
 </defs>
 <g clip-path="url(#carte)">
 <rect width="{largeur}" height="{hauteur}" fill="{FOND2}"/>
-<circle cx="230" cy="195" r="350" fill="url(#lb)"/>
-<circle cx="640" cy="160" r="300" fill="url(#lv)"/>
+<circle class="lueur" cx="230" cy="195" r="350" fill="url(#lb)"/>
+<circle class="lueur" cx="640" cy="160" r="300" fill="url(#lv)"/>
 <rect x="648" y="0" width="252" height="{hauteur}" fill="#0a1024"/>
 <rect x="648" y="0" width="1" height="{hauteur}" fill="{BORD}"/>
 {skin()}
+<g class="reflet"><rect x="0" y="-30" width="130" height="360" fill="url(#reflet)" transform="skewX(-18)"/></g>
 </g>
 <rect x="0.5" y="0.5" width="{largeur - 1}" height="{hauteur - 1}" rx="23.5" fill="none" stroke="{BORD}"/>
-<g class="monte">
+<g class="monte d1">
 <text x="48" y="44" font-family="{MONO}" font-size="12" letter-spacing="2" fill="{CYAN}">DEV MINECRAFT</text>
+</g>
+<g class="monte d1">
 <text x="44" y="146" font-family="{SANS}" font-size="104" font-weight="800" letter-spacing="-4" fill="{TEXTE}">Bubulle</text>
+</g>
+<g class="monte d2">
 <text x="44" y="243" font-family="{SANS}" font-size="104" font-weight="800" letter-spacing="-4" fill="{BLEU}">2206</text>
 </g>
-<g class="monte apres">
+<g clip-path="url(#machine)">
 <text x="48" y="283" font-family="{MONO}" font-size="13" fill="#93a0c4">Fabric · Java 21 · Rust · Godot</text>
 </g>
+<g><rect x="48" y="271" width="8" height="15" fill="{CYAN}"><animateTransform attributeName="transform" type="translate" values="{curseur}" begin="0.7s" dur="1.5s" calcMode="discrete" fill="freeze"/><animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" dur="1s" begin="2.2s" repeatCount="indefinite"/></rect></g>
 </svg>
 '''
 
@@ -212,7 +233,7 @@ def principal():
     elif sys.argv[1:] == ["tout"]:
         banniere = entete()
         (SORTIE / "entete.svg").write_text(banniere, encoding="utf-8")
-        (SORTIE / "entete-v3.svg").write_text(banniere, encoding="utf-8")
+        (SORTIE / "entete-v4.svg").write_text(banniere, encoding="utf-8")
         (SORTIE / "langages.svg").write_text(langages(), encoding="utf-8")
         (SORTIE / "stack.svg").write_text(logos(), encoding="utf-8")
     else:
